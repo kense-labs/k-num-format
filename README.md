@@ -1,6 +1,6 @@
 # k-num-format
 
-K0176 · 精确数字格式化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0176 · 精确数字格式化 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 精确缩放十进制格式化器，支持 0..9 位小数缩放、前导零补齐与千分位逗号分隔，拒绝越界精度。
 
@@ -11,7 +11,7 @@ K0176 · 精确数字格式化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import num_format;`：
 
 ```sh
-k add kense-labs/k-num-format --version "^0.1.0"
+k add kense-labs/k-num-format --version "^0.1.1"
 k lock
 k audit
 ```
