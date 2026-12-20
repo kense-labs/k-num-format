@@ -1,4 +1,4 @@
-namespace core;
+namespace num_format_core;
 import std;
 
 fn pow10(n: i64) -> i64 {

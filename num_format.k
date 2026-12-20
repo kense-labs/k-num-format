@@ -1,6 +1,6 @@
 namespace num_format;
 import std;
-import .internal.core;
+import .internal.num_format_core;
 
 struct FormatConfig {
     scale:           i64  = 2,
@@ -20,13 +20,13 @@ fn format_number(value: i64, scale: i64, group_thousands: bool, out: u8[>..]&) -
     var mag = if neg { -value } else { value };
     if mag == 0 { neg = false; }
     if neg { out.push(45); }
-    let div = core::pow10(scale);
+    let div = num_format_core::pow10(scale);
     let whole = mag / div;
     let frac = mag % div;
-    core::push_grouped_int(whole, group_thousands, out);
+    num_format_core::push_grouped_int(whole, group_thousands, out);
     if scale > 0 {
         out.push(46);
-        core::push_frac(frac, scale, out);
+        num_format_core::push_frac(frac, scale, out);
     }
     return 0;
 }
