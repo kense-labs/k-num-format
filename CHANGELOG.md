@@ -2,6 +2,13 @@
 
 All notable changes to `k-num-format` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `format_with_config`, `format_signed`, `format_padded`, and `format_currency` to `num_format`.
+- Replaced `pow10` loop with a constant lookup table.
+- Expanded `tests/e2e.k` and `verification/model.k` to cover all new formatting operations.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

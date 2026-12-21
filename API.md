@@ -3,8 +3,12 @@
 建议导入名为 `num_format`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-format_number(input, options) -> Result
-format_diagnostic(error) -> Diagnostic
+format_number(value: i64, scale: i64, group_thousands: bool, out: u8[>..]&) -> i64
+format_with_config(value: i64, cfg: FormatConfig, out: u8[>..]&) -> i64
+format_signed(value: i64, scale: i64, group_thousands: bool, out: u8[>..]&) -> i64
+format_padded(value: i64, min_width: i64, pad_char: u8, out: u8[>..]&) -> i64
+format_currency(value: i64, scale: i64, symbol: const u8[:], out: u8[>..]&) -> i64
+format_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

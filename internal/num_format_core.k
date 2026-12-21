@@ -1,10 +1,12 @@
 namespace num_format_core;
 import std;
 
+let POW10_LUT: i64[10] = [
+    1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000
+];
+
 inline fn pow10(n: i64) -> i64 {
-    var p: i64 = 1;
-    for i in n { p *= 10; }
-    return p;
+    return POW10_LUT[n];
 }
 
 inline fn push_grouped_int(val: i64, grouped: bool, out: u8[>..]&) {

@@ -29,4 +29,21 @@ fn main() {
             k += 1;
         }
     }
+    // Exercise format_with_config, format_signed, format_padded, format_currency
+    let cfg = num_format::FormatConfig { scale: 2, group_thousands: true };
+    var b1: u8[>..] = [];
+    let rc1 = num_format::format_with_config(123456, cfg, b1);
+    law(k, true, rc1 == 0, rc1 == 0 && b1[..] == "1,234.56");
+    k += 1;
+    var b2: u8[>..] = [];
+    let rc2 = num_format::format_signed(500, 2, false, b2);
+    law(k, true, rc2 == 0, rc2 == 0 && b2[..] == "+5.00");
+    k += 1;
+    var b3: u8[>..] = [];
+    let rc3 = num_format::format_padded(42, 5, 48, b3);
+    law(k, true, rc3 == 0, rc3 == 0 && b3[..] == "00042");
+    k += 1;
+    var b4: u8[>..] = [];
+    let rc4 = num_format::format_currency(-123456, 2, "$", b4);
+    law(k, true, rc4 == 0, rc4 == 0 && b4[..] == "-$1,234.56");
 }
