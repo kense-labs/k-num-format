@@ -2,7 +2,14 @@
   "scope": "精确缩放十进制格式化器，支持 0..9 位小数缩放、前导零补齐与千分位逗号分隔，拒绝越界精度。",
   "domain": "精度 -1..10（边界采样）、正/零/负值与千分位开关组合，核对精确字符输出与非法精度拒绝。",
   "mutant": [
-    "if scale < 0 || scale > 9",
-    "if scale < 1 || scale > 9"
-  ]
+    "inline fn format_number(value: i64, scale: i64, group_thousands: bool, out: u8[>..]&) -> i64 {\n    if scale < 0 || scale > 9 {",
+    "inline fn format_number(value: i64, scale: i64, group_thousands: bool, out: u8[>..]&) -> i64 {\n    if scale < 1 || scale > 9 {"
+  ],
+  "verifiedBounds": {
+    "full": 22,
+    "prefix": 21,
+    "previousFull": 18,
+    "previousSource": "e713f89d2a6ab9ccbeaac462973f1939b497840d",
+    "preservedRowsSha256": "6b8e26f5a928a118a7ea604a77d90c9bd1972709bc290080e8e11ece9c24712e"
+  }
 }
